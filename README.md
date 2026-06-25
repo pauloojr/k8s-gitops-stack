@@ -179,6 +179,6 @@ Durante este projeto foram praticados os seguintes conceitos:
 
 ## Autor
 
-Paulo Pereira
+Paulo Júnior
 
 Projeto desenvolvido para estudos práticos em Kubernetes, GitOps e ArgoCD.
