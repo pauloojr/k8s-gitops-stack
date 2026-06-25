@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-html
+  namespace: nginx-gitops
+data:
+  index.html: |
+    <html>
+    <head>
+      <title>Kubernetes GitOps Stack</title>
+    </head>
+    <body>
+      <h1>Kubernetes GitOps Stack</h1>
+      <p>Deployed with ArgoCD using GitOps workflow.</p>
+    </body>
+    </html>
