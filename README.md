@@ -1,66 +1,49 @@
-# Kubernetes GitOps Stack with ArgoCD
+# Kubernetes GitOps Stack com ArgoCD
 
-![Kubernetes](https://img.shields.io/badge/Kubernetes-v1.33-blue)
-![ArgoCD](https://img.shields.io/badge/ArgoCD-v3.4-green)
-![GitOps](https://img.shields.io/badge/GitOps-Enabled-orange)
-![Helm](https://img.shields.io/badge/Helm-v3-blueviolet)
-![License](https://img.shields.io/badge/license-MIT-green)
+## Visão Geral
 
-## Overview
+Este projeto demonstra a implementação de um fluxo GitOps utilizando Kubernetes e ArgoCD.
 
-This project demonstrates a complete GitOps workflow using **ArgoCD** and **Kubernetes**.
+A aplicação NGINX é gerenciada de forma declarativa através de manifests armazenados em um repositório Git. O ArgoCD monitora continuamente o repositório e sincroniza automaticamente o estado desejado da aplicação com o cluster Kubernetes.
 
-The application is fully managed from a Git repository. Whenever manifests are updated and pushed to GitHub, ArgoCD automatically synchronizes the cluster, ensuring that the desired state matches the repository.
-
-This project was built on a local Kubernetes cluster using **kind**, but the same workflow can be applied to any Kubernetes environment.
+O ambiente foi criado utilizando um cluster local com Kind, mas a mesma arquitetura pode ser aplicada em ambientes de produção.
 
 ---
 
-## Architecture
+## Arquitetura
 
 ```
-GitHub Repository
-        │
-        ▼
-     ArgoCD
-        │
-        ▼
- Kubernetes Cluster
-        │
-        ▼
- Namespace
-        │
-        ▼
- Deployment
-        │
-        ▼
- ReplicaSet
-        │
-        ▼
-      Pod
-        │
-        ▼
-    Service
-        │
-        ▼
-   NGINX Application
+GitHub
+   │
+   ▼
+ ArgoCD
+   │
+   ▼
+ Kubernetes
+   │
+   ├── Namespace
+   ├── ConfigMap
+   ├── Deployment
+   ├── ReplicaSet
+   ├── Pod
+   └── Service
 ```
 
 ---
 
-## Technologies
+## Tecnologias Utilizadas
 
 - Kubernetes
 - ArgoCD
 - Helm
 - GitOps
-- kind
+- Kind
 - kubectl
 - NGINX
 
 ---
 
-## Project Structure
+## Estrutura do Projeto
 
 ```
 .
@@ -86,7 +69,16 @@ GitHub Repository
 
 ---
 
-# Installing ArgoCD
+## Pré-requisitos
+
+- Docker
+- Kind
+- kubectl
+- Helm
+
+---
+
+## Instalação do ArgoCD
 
 ```bash
 ./argocd/install.sh
@@ -94,39 +86,37 @@ GitHub Repository
 
 ---
 
-# Deploy the Application
-
-Create the ArgoCD Application:
+## Deploy da Aplicação
 
 ```bash
 kubectl apply -f apps/nginx/application.yaml
 ```
 
-ArgoCD automatically synchronizes the application.
-
 ---
 
-## Verify Resources
+## Validação
+
+Verifique a sincronização da aplicação:
 
 ```bash
 kubectl get applications -n argocd
+```
 
-kubectl get pods -n nginx-gitops
+Verifique os recursos criados:
 
-kubectl get svc -n nginx-gitops
+```bash
+kubectl get all -n nginx-gitops
 ```
 
 ---
 
-## Access the Application
-
-Use port-forward:
+## Acessando a Aplicação
 
 ```bash
 kubectl port-forward -n nginx-gitops svc/nginx 8081:80
 ```
 
-Open:
+Acesse:
 
 ```
 http://localhost:8081
@@ -134,111 +124,61 @@ http://localhost:8081
 
 ---
 
-# GitOps Workflow
+## Screenshots
 
-```
-Developer
-     │
-     ▼
- Git Push
-     │
-     ▼
- GitHub Repository
-     │
-     ▼
- ArgoCD detects changes
-     │
-     ▼
- Synchronization
-     │
-     ▼
- Kubernetes Cluster
-     │
-     ▼
- Updated Application
-```
+### Dashboard do ArgoCD
+
+A aplicação sincronizada automaticamente com o cluster Kubernetes.
+
+![Dashboard](screenshots/argocd-dashboard.png)
 
 ---
 
-# Screenshots
+### Topologia da Aplicação
 
-## ArgoCD Dashboard
+Visualização completa dos recursos Kubernetes gerenciados pelo ArgoCD.
 
-Application synchronized successfully.
-
-![ArgoCD Dashboard](screenshots/argocd-dashboard.png)
+![Topology](screenshots/argocd-topology.png)
 
 ---
 
-## Resource Topology
+### Aplicação NGINX
 
-Visualization of the complete Kubernetes resource graph managed by ArgoCD.
+Aplicação publicada automaticamente através do fluxo GitOps.
 
-- Namespace
-- ConfigMap
-- Service
-- Deployment
-- ReplicaSet
-- Pod
-
-![ArgoCD Topology](screenshots/argocd-topology.png)
+![NGINX](screenshots/nginx-page.png)
 
 ---
 
-## NGINX Application
+## Aprendizados
 
-Application deployed automatically through GitOps.
+Durante este projeto foram praticados os seguintes conceitos:
 
-![NGINX Application](screenshots/nginx-page.png)
-
----
-
-# Key Features
-
-- GitOps workflow with ArgoCD
-- Automatic synchronization
-- Declarative Kubernetes manifests
-- Namespace isolation
-- ConfigMap management
-- NGINX Deployment
-- Kubernetes Service
-- Easy reproducibility
-- Helm-based installation
+- GitOps
+- ArgoCD
+- Kubernetes
+- Deploy Declarativo
+- ConfigMaps
+- Namespaces
+- Services
+- Deployments
+- Sincronização Automática
+- Helm
 
 ---
 
-# Learning Outcomes
+## Próximos Passos
 
-This project demonstrates practical experience with:
-
-- GitOps principles
-- Kubernetes resource management
-- ArgoCD Application lifecycle
-- Continuous Deployment
-- Declarative Infrastructure
-- Kubernetes networking
-- Namespace isolation
-- Helm package management
+- Implementar Helm Chart da aplicação
+- Configurar Ingress
+- Habilitar HTTPS com cert-manager
+- Integrar Prometheus e Grafana
+- Adicionar pipeline CI/CD com GitHub Actions
 
 ---
 
-# Future Improvements
+## Autor
 
-- Helm Chart for the application
-- Ingress Controller
-- TLS with cert-manager
-- Prometheus monitoring
-- Grafana dashboards
-- Loki logging
-- OpenTelemetry tracing
-- Multi-environment GitOps
-- Kustomize overlays
-- CI/CD integration using GitHub Actions
+Paulo Pereira
 
----
-
-## Author
-
-**Paulo Pereira**
-
-DevOps Engineer | Kubernetes | AWS | Azure | Terraform | GitOps | CI/CD
+Projeto desenvolvido para estudos práticos em Kubernetes, GitOps e ArgoCD.
